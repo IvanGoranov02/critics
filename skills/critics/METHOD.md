@@ -55,6 +55,10 @@ Find out from the conversation and the project, and ask only what is still missi
 - the decision that the critic makes at the end: "would you buy it" fits software, "would you write to them" a studio's site, "would you book here" a booking page;
 - what is known and being handled, so nobody reports it again.
 
+If the owner opted into a milestone design rubric, use only their explicitly
+authorized project design contract as described in `references/design-contract.md`.
+Budget and cast stay unchanged, and customer briefs do not receive the contract.
+
 Apply `references/safety.md` before navigation and throughout the run.
 Use a disposable local or isolated preview. Block mutations by default.
 
@@ -133,6 +137,8 @@ Write in the person's language, at most 12 findings however many came in, withou
 - what several of them named, what was fixed, how many old findings are closed;
 - what is left and why, including what you rejected;
 - what nobody checked: real phones, real customers, sizes and flows not visited.
+- if an approved design contract was used, give its verified conformance and gaps
+  as a separate optional `design` section; do not score customer behavior from it.
 
 If scripts are unavailable, return the text report and disclose the missing HTML. Otherwise, for anything to be shown to others, also make the page. Fill in a JSON file as described at the top of `scripts/report.mjs` and run `node scripts/report.mjs result.json report.html`. It gives one self-contained file. Leave out screenshots with real people's data.
 

@@ -22,6 +22,7 @@ result.json (everything except product, critics and findings is optional):
   "rounds": [{ "name": "Round 1", "harm": 3, "block": 2, "fix": 6, "polish": 4 }],
   "coverage": {"small":"Emulated, booking blocked on review"},
   "checks": ["Home · broken link 2 HTTP 404"],
+  "design": [{"criterion":"Primary action visible","status":"met","evidence":"Home, 430×932, action visible"}],
   "keep": ["..."], "unchecked": ["..."],
   "sources": [{ "title": "...", "url": "https://..." }],
   "labels": { "yes": "да" }
@@ -54,11 +55,18 @@ for (const f of d.findings ?? []) {
   if (!WEIGHTS.includes(f.weight)) problems.push(`"${f.title}": weight must be one of ${WEIGHTS.join(", ")}`);
   if (f.status && !STATUSES.includes(f.status)) problems.push(`"${f.title}": status must be one of ${STATUSES.join(", ")}`);
 }
+if (d.design !== undefined && (!Array.isArray(d.design) || d.design.length > 6 ||
+    d.design.some((item) => !item || typeof item.criterion !== "string" || !item.criterion.trim()
+      || !["met", "deviation", "unchecked"].includes(item.status)
+      || typeof item.evidence !== "string" || !item.evidence.trim()))) {
+  problems.push("design must contain at most six criterion/status/evidence observations");
+}
 if (problems.length) fail(problems.join("\n"));
 
 const L = {
   coverage: "Coverage", unknown: "Unchecked",
-  checks: "Automated observations", price: "Cost", alternative: "Alternative",
+  checks: "Automated observations", design: "Design contract observations",
+  designMet: "Met", designDeviation: "Deviation", designUnchecked: "Unchecked", price: "Cost", alternative: "Alternative",
   title: "What the critics said", yes: "yes", no: "no", before: "before", walked: "Walked away",
   stayed: "Stayed", patience: "patience left", change: "Would change it", findings: "Findings",
   harm: "Untrue or harmful", block: "Blocks the decision", fix: "Should fix", polish: "Polish",
@@ -122,6 +130,7 @@ img{max-width:100%;max-height:34rem;margin-top:1rem;border:1px solid var(--line)
 <section><h2>${esc(L.findings)}</h2>${groups || "<p>0</p>"}</section>
 ${list(L.coverage, coverage)}
 ${list(L.checks, d.checks?.map(esc))}
+${list(L.design, d.design?.map((item) => `<b>${esc(item.criterion)}</b> · ${esc({met:L.designMet,deviation:L.designDeviation,unchecked:L.designUnchecked}[item.status])} — ${esc(item.evidence)}`))}
 ${table}${list(L.keep, d.keep?.map(esc))}${list(L.unchecked, d.unchecked?.map(esc))}${list(L.sources, d.sources?.map(link))}
 <p class="caveat">${esc(L.caveat)}</p><footer>Critics by iGoranov · <a href="https://igoranov.com" rel="noreferrer">igoranov.com</a></footer></main></body></html>`;
 writeFileSync(output, html);
