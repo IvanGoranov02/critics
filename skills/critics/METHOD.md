@@ -71,6 +71,15 @@ candidates before counting them, especially hash routes and custom controls.
 These heuristics miss complex backgrounds, localized formats and browser-native
 console messages. Mark unavailable checks unchecked, never infer a pass.
 
+### Optional static design preflight
+
+At milestones, if the user opts in and authorizes local source reads, the
+coordinator may use the existing offline Impeccable detector before dispatching
+reviewers. See `references/impeccable.md`. This is a bounded deterministic
+candidate pass, not an additional critic, model review, grade or proof of a
+usable product. Use the existing gate, reproduce candidates, and keep the
+customer cast browser-only. Missing tooling or isolation means skip this pass.
+
 ## 2. Find out who the customers are
 
 Look at the product first: what it is for, who opens it first, who pays, who is left with it every day. Write that down in three sentences.
