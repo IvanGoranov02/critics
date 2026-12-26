@@ -37,6 +37,9 @@ Say what you want in plain words:
 | normal | 3 or 4 critics, 1 inspector | up to 3, with fixes |
 | full | 5 to 8 critics, 1 inspector | up to 3, with fixes |
 
+At a milestone, optionally provide your project's [design contract](skills/critics/references/design-contract.md)
+(`DESIGN.md`) to check its visual rules separately from customer behavior.
+
 ## How it works
 
 1. **Learns who your customers are.** It searches for complaints about similar products, how people buy and published statistics, and marks what is measured and what is assumed.
