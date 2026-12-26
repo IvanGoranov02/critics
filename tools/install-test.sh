@@ -40,7 +40,7 @@ done
 mkdir "$tmp/plain"
 cp "$root/adapters/prompt.md" "$tmp/plain/"
 cd "$tmp/plain"
-for marker in '## METHOD.md' '## scripts/checks.js' '## references/limits.json' '## references/brief.md' '## references/minds.md' '## references/cast.md' '## references/research.md' '## references/ledger.md' '## references/safety.md' '## references/calibration.md'; do
+for marker in '## METHOD.md' '## scripts/checks.js' '## references/limits.json' '## references/brief.md' '## references/minds.md' '## references/cast.md' '## references/research.md' '## references/ledger.md' '## references/safety.md' '## references/calibration.md' '## references/codegraph.md'; do
   grep -Fq "$marker" prompt.md
 done
 echo 'PASS plain prompt (offline content only)'
