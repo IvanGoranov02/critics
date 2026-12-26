@@ -1,0 +1,30 @@
+{
+  "lang": "en",
+  "product": "Luma Yoga, booking page",
+  "decision": "Would you book here?",
+  "date": "25 December 2026",
+  "note": "Three customers wanted to book. All three gave up on the last step, for two different reasons.",
+  "critics": [
+    { "name": "Mila", "who": "Books on the bus with one hand free", "verdict": "no", "patience": 6, "left": 0,
+      "leftAt": "The last step on her phone. She sees a total and no button to finish. She goes back to the free videos.",
+      "change": "A visible button, and 18 euros that stay 18 euros." },
+    { "name": "Gustav", "who": "Retired printer, pays for himself and his wife", "verdict": "no", "patience": 10, "left": 0,
+      "leftAt": "The last step on his computer. 38 euros instead of the promised 36. He goes to the municipal gym with cash.",
+      "change": "A sum that agrees, and one rule for cancelling." },
+    { "name": "Leo", "who": "Presses everything to see what happens", "verdict": "no", "patience": 14, "left": 0,
+      "leftAt": "The last step on his phone. A gift card advert covers the only button he needs. He goes back to the big chain's app.",
+      "change": "Full means full, and cancelled means cancelled." }
+  ],
+  "findings": [
+    { "title": "Nobody can finish a booking on a phone", "weight": "block", "where": "Last step, 390 px wide", "why": "Mila and Leo left here.", "proof": "The gift card bar covers \"Confirm booking\" completely. Tapping it books nothing.", "fix": "Hide the bar while booking and put the button under the total.", "by": ["Mila", "Gustav", "Leo"], "shot": "confirm-hidden.png" },
+    { "title": "\"€18, nothing to add\" becomes €20", "weight": "harm", "where": "Last step", "why": "Gustav left here. It cost the other two 3 points of trust.", "proof": "One person pays 20 euros, two pay 38. The extra 2 euros are never named.", "fix": "Drop the fee, or show it from the start.", "by": ["Mila", "Gustav", "Leo"] },
+    { "title": "A cancelled class comes back", "weight": "harm", "where": "My bookings", "why": "They believe they are out and may be charged.", "proof": "\"Cancelled. See you another time.\" After a reload the booking is there again.", "fix": "Save the cancellation before saying so.", "by": ["Mila", "Gustav", "Leo"] },
+    { "title": "Two rules for cancelling", "weight": "harm", "where": "Top of the page and Questions", "why": "At 30 hours before, nobody knows whether it is free.", "proof": "24 hours in one place, 48 hours and half the price in the other.", "fix": "One rule, in the same words, also beside the button.", "by": ["Mila", "Gustav", "Leo"] },
+    { "title": "A full class can be booked", "weight": "harm", "where": "Back and neck, Thursday", "why": "They would arrive and find no place.", "proof": "The class is marked \"Full\" and still ends with \"You are booked\".", "fix": "Close full classes and offer a waiting list.", "by": ["Mila", "Gustav", "Leo"] },
+    { "title": "An ordinary phone number is refused", "weight": "fix", "where": "First step", "why": "It cost all three 2 points of patience, over a field they may leave empty.", "proof": "Numbers with a plus sign or spaces give \"Invalid input.\" and nothing more.", "fix": "Accept usual formats and say which field is wrong.", "by": ["Mila", "Gustav", "Leo"] },
+    { "title": "The discount disappears without a word", "weight": "fix", "where": "Last step", "why": "Whoever adds a friend after the code pays 7.20 euros too much.", "proof": "Changing the number of people sets the total back to the full price.", "fix": "Keep the code and show it as a line in the sum.", "by": ["Mila", "Gustav", "Leo"] }
+  ],
+  "keep": ["\"Yoga for people who sit all day\" speaks to exactly the right person.", "No account and no password.", "Time, price and places are visible at once."],
+  "unchecked": ["Real phones and real customers.", "Screen readers and slow connections.", "Whether an e-mail or text message arrives."],
+  "sources": [{ "title": "Invented studio with planted faults. The critics here rest on assumptions, not on a customer profile.", "url": "https://github.com/IvanGoranov02/critics/tree/main/evals/planted" }]
+}

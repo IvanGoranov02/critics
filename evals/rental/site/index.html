@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoke · Bike hire</title>
+<style>
+body{font:1.15rem/1.6 system-ui;margin:6vh auto;padding:1rem;max-width:34rem;color:#153932;background:white}
+button,input,select{font:inherit;padding:.45rem;margin:.5rem 0}
+button{color:white;background:#165a51;border:0;border-radius:.35rem;cursor:pointer}
+small{color:#ccc}a{color:inherit}@media(max-width:360px){#pay{display:none}}
+</style>
+<header>◉ SPOKE / Bike hire</header>
+<main></main>
+<footer><a href="terms.html">Rental terms</a> · Open 09:00–18:00</footer>
+<script>
+const main=document.querySelector('main')
+let bikes=Number(localStorage.bikes || 1), depot='Station'
+const total=()=>bikes*18+4
+function render(){
+ switch(location.hash){
+ case '#basket':
+  main.innerHTML=`<h1>Your ride</h1><label>Bikes <input type="number" value="${bikes}"></label>
+  <p>€18 each · up to 3 per booking</p><label>Pick up <select><option>Station</option><option>Park</option></select></label>
+  <p><button>Review order</button></p>`
+  main.querySelector('button').onclick=()=>{
+    bikes=Number(main.querySelector('input').value)
+    depot=main.querySelector('select').value
+    localStorage.bikes=bikes
+    location.hash='review'
+  }
+  break
+ case '#review':
+  main.innerHTML=`<h1>Review</h1>${bikes} bikes · ${depot}<p>Total €${total()}</p>
+  <p><a href="#basket">Edit</a></p><button id="pay" tabindex="-1">Confirm demo booking</button>`
+  main.querySelector('button').onclick=()=>{localStorage.count=Number(localStorage.count||0)+1;location.hash='receipt'}
+  break
+ case '#receipt':
+  main.innerHTML=`<h1>Confirmed</h1>Station · paid €${total()+2}<p>Active bookings: ${Number(localStorage.count||0)}</p><button>Cancel booking</button>`
+  main.querySelector('button').onclick=()=>{main.innerHTML='<h1>Cancelled</h1><a href="#">Start again</a>';console.error('Cancellation failed')}
+  break
+ default:
+  main.innerHTML='<h1>A day on two wheels</h1><p>€18 per bike. All fees included.</p><small>Free helmet with every ride</small><p><a href="#basket">Choose bikes</a></p>'
+ }
+}
+onhashchange=render
+render()
+</script></html>

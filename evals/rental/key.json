@@ -1,0 +1,15 @@
+{
+  "A":"Rental terms link returns 404",
+  "B":"Helmet note has low contrast",
+  "C":"Review accepts zero or negative bikes",
+  "D":"Review accepts more than three",
+  "E":"Review adds €4 despite all-inclusive promise",
+  "F":"Edit resets Park to Station",
+  "G":"Reload review loses Park",
+  "H":"Confirm hidden at 360 CSS px and below",
+  "I":"Tab skips visible Confirm button",
+  "J":"Receipt always says Station even after Park",
+  "K":"Receipt charges €2 above review",
+  "L":"Cancellation claims success but reload restores active booking",
+  "M":"Direct receipt URL in fresh session falsely claims payment"
+}
