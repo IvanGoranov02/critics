@@ -46,6 +46,10 @@ Say what you want in plain words:
 5. **Fixes and brings them back.** The same critics check their old list first, so you see whether it got better.
 6. **Writes one page you can share.** Look at the [example data](examples/yoga/result.json), or download [the report](examples/yoga/report.html) and open it.
 
+**Optional:** [Impeccable static design preflight](skills/critics/references/impeccable.md)
+checks local UI source for candidates before a milestone panel. No model or
+required dependency, no automatic fixes, no UX score.
+
 ## Does it work?
 
 We put 14 faults in a small page and sent three critics and three plain reviewers. **The critics did not find more faults.** Nearly everybody found all of them. The critics added what the others did not say: where each customer gives up and what would bring them back. So the skill now uses one plain inspector for faults and critics for the decision. [Numbers and weak points of the test](evals/README.md).
