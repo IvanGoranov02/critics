@@ -61,6 +61,10 @@ MIT licence. Made by [iGoranov](https://igoranov.com). [На български]
 
 **Before use** read [preflight](skills/critics/METHOD.md#preflight-and-hard-stop). A browser alone supports planning. A review requires host-enforced token, action and screenshot caps. Installing an adapter does not wire up that gate.
 
+**Optional:** [local CodeGraph navigation](skills/critics/references/codegraph.md) can help
+find source files affected by a confirmed finding or fix. Off by default; no new
+dependency, no claimed token savings and no source access for browser-only critics.
+
 [Release checks](docs/release-checks.md) cover the adapters and offline report.
 The [new multi-screen benchmark](evals/README.md#second-test--spoke-rental)
 awaits independent scoring. Keep [project findings](skills/critics/references/ledger.md)

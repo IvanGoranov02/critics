@@ -114,6 +114,14 @@ Critics are sometimes wrong. Before fixing:
 - When they contradict each other, do not average them into something neither likes. Make it a choice (a theme, a setting) if the product serves both, otherwise side with the real buyer and say so.
 - Drop a finding with a reason, never in silence.
 
+### Optional local source navigation
+
+Only when the user has opted in and authorized source access, the coordinator
+(or source-authorized inspector) may use the local CodeGraph CLI for a confirmed
+finding or patch-impact check. The customer cast stays browser-only. Treat graph
+locations as navigation hints, not proof; see `references/codegraph.md`. This
+never starts a separate review, changes the rounds or increases the budget.
+
 Order: untrue or harmful to a customer, then blocks the decision, then should fix, then polish. What needs a decision about price, scope, law or another platform's rules goes to the person, not into the code. Say whether the rule itself was checked.
 
 ## 6. Fix, then bring the same critics back
