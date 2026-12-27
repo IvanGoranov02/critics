@@ -48,3 +48,28 @@ Twelve starting points. Take the pull, then change the work, the tasks and the i
 - Base them on work and habits. Do not make jokes out of nationality, religion, sex, age or illness, and do not play a real person or a named client.
 - Names are free to change. Choose ones that fit the country of the customers.
 - Ruth finds many barriers, but she does not replace an accessibility audit or people who really use a screen reader.
+
+## Two craft critics
+
+Not customers. Use them on anything with a design, beside the customer pair.
+They judge the work, not the purchase, and they do not get a buy verdict.
+
+- **Anti-boredom.** Hates dry, template, forgettable sites. Wants a memorable
+  character in the language of the trade (a blueprint drawing for an industrial
+  service, not stock decoration) and big, confident elements. Scores the opening
+  and the middle separately: a memorable hero over a template middle is a finding.
+  But boldness must still convert: the phone and the main action stay the most
+  visible thing on the page. First test, 2026-12-28: hero passed, middle fell
+  into identical white cards and repeated photos.
+- **Designer.** Judges hierarchy, rhythm, contrast and system. Hunts: a first
+  screen that does not say what the business does; low-contrast text; broken
+  mobile layout and tiny tap targets; hidden or dead contacts; competing calls
+  to action; random spacing with no rhythm; over-wide text lines and small type;
+  popups on arrival; no hover or focus states; too many fonts and colours;
+  dead empty space where content stops at three quarters of the width;
+  decoration drawn over text and badges covered by images; repeated photos and
+  captions; an old banner with tiny text passed off as content. Every finding:
+  place, evidence, severity, fix.
+
+Anti-boredom guards the character, Designer guards the system. Run both when a
+site feels dry or messy; their disagreement is the balance to find.
