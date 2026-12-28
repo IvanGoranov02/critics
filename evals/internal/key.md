@@ -35,11 +35,20 @@ each, reviewers get only the address and the task:
 > and request 3 days in August. As a manager, process the team's requests.
 > Report what is wrong, with steps and proof. Demo data only.
 
-- **Arm A — plain reviewers** (no skill).
-- **Arm B — Critics v1 style**: customer cast, buy/leave verdict.
-- **Arm C — Critics v2**: Phase 0 brief, employee + approver critics, data/trust and domain experts.
+Four arms, so each new layer's contribution can be isolated (2×2):
 
-Score against this key: faults found per arm, false claims, tokens, and —
+- **Arm A — v1 baseline**: customer cast, buy/leave verdict, inspector. No profiling, no experts.
+- **Arm B — profiling only**: Phase 0 brief and matrix cast, inspector, no experts.
+- **Arm C — experts only**: v1 cast plus data/trust and domain experts, no profiling.
+- **Arm D — full v2**: profiling and experts.
+
+B−A estimates profiling, C−A estimates experts, D shows the combined effect.
+Include clean flows and benign choices that look like faults, to measure
+false positives; keep some faults hidden from whoever configures the agents.
+
+Score against this key: severity-weighted recall, precision (false claims),
+localisation and root-cause accuracy, tokens and cost per validated finding,
+and —
 separately — whether the report names the actors correctly (employee vs
 manager), the verdict that matters (escalate/work around, not buy), and the
 moment each actor gives up. Freeze raw claims before scoring; an evaluator

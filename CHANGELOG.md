@@ -7,7 +7,7 @@
   verdict per actor, source tags, confidence) before casting.
 - Experts as a separate class — designer, anti-boredom, layout/IA,
   accessibility, motion, content, domain, data and trust — picked from the
-  brief, with a veto on facts, safety, law and accessibility. Anti-boredom and
+  brief, escalating fact, safety, law and accessibility concerns for verification, not an unrestricted veto. Anti-boredom and
   Designer moved from the cast into `references/experts.md`.
 - Democratic decisions: trade-offs settled by weighted vote of the user
   critics, dissent recorded in a decision log; facts are not voted on.

@@ -38,9 +38,14 @@ Do not start servers, run migrations or touch real data for recon. Read only.
 ## Product & People Brief
 
 Write it before casting, at most 30 sentences, aim for 8–12. Every claim
-carries a source tag: `[code]`, `[screen]`, `[doc]`, `[assumption]`. End with
-a confidence line. If most of the brief is assumption, say so in the report
-and mark the cast as hypotheses.
+carries a source tag: `[code]`, `[screen]`, `[doc]`, `[assumption]` and, for
+anything the cast depends on, its exact location (file, route, document
+section). The brief is a set of hypotheses, not product truth: mark
+contradictions between sources instead of resolving them silently, and write
+"unknown who does this" where the evidence does not say. End with a
+confidence line. If most of the brief is assumption, say so in the report and
+mark the cast as hypotheses. Verify critical flows in the browser during the
+run; static recon alone does not establish how the product behaves.
 
 Template:
 

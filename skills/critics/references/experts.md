@@ -64,10 +64,16 @@ reason behind it. An expert who only says "looks dated" has not worked.
 
 ## Experts in decisions
 
-Facts, safety, law and accessibility are not voted on: the relevant expert
-(or the inspector) has a veto, with the standard cited. Taste and trade-offs
-are voted on by the user critics; experts advise and their dissent is recorded
-in the decision log (see METHOD.md). When Anti-boredom and Designer disagree,
+An expert is still a model with a job title; the title does not make a claim
+true. Expert output comes in three kinds: an evidence-backed defect (a normal
+finding, confirmed like any other), a strong recommendation (advice to the
+vote), and a critical compliance or safety concern (escalated for
+verification against the explicit requirement, with the standard cited).
+There is no unrestricted veto: a concern blocks a trade-off vote only once it
+is verified — by a deterministic check, the cited rule's text, or reproduction
+in the product. Taste and trade-offs are voted on by the user critics;
+experts advise and their dissent is recorded in the decision log (see
+METHOD.md). When Anti-boredom and Designer disagree,
 that disagreement is the balance to find — record both, decide by the brief:
 a trust-sensitive product sides with Designer, a forgettable one with
 Anti-boredom.

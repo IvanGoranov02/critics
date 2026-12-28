@@ -109,8 +109,11 @@ controls. These heuristics miss complex backgrounds, localized formats and
 browser-native console messages. Mark unavailable checks unchecked, never
 infer a pass.
 
-Share one evidence pack — screens, checks, the brief — with every reviewer, so
-nobody re-discovers the map. Critics still do their own tasks in the browser.
+Share one evidence pack with every reviewer, so nobody re-discovers the map —
+but keep it raw: screens, checks, the brief with its source tags. One
+critic's interpretation never enters the pack as fact; agreement inherited
+from the pack is not independent confirmation. Record which references were
+loaded and which were skipped. Critics still do their own tasks in the browser.
 
 ## 2. Learn about those people
 
@@ -136,8 +139,10 @@ and `references/cast.md` (seeds and the casting matrix). Then:
 3. Check the spread: on each dial that matters here somebody stands at each
    end. Several people who all read carefully and forgive everything are one
    critic.
-4. Name a finding that only this critic could make. If there is none, leave
-   them out.
+4. Name a finding that only this critic could make, as a test hypothesis
+   ("a rare user may confuse saved, submitted and approved"). If there is
+   none, or the critic would behave like one already cast, leave them out.
+   Casting is coverage-driven, not quantity-driven.
 5. Give each critic a vote weight from the brief: share of the actor group
    and stakes of their flows. Weights are declared before the run, not after
    seeing who agrees with whom.
@@ -182,8 +187,11 @@ Critics are sometimes wrong. Before fixing:
 
 When they contradict each other, decide by kind, and record it:
 
-- **Facts, safety, law, accessibility** are not voted on. The inspector or the
-  relevant expert has a veto, with the standard cited.
+- **Hard constraints** — security, authorisation, data integrity, explicit
+  business rules, accessibility requirements, audit — are not voted on. But
+  an expert's say-so does not establish one: the constraint must be verified
+  against the cited standard, a deterministic check, or reproduction in the
+  product. Unverified, it is escalated as a concern, not treated as fact.
 - **Taste and trade-offs** are voted on by the user critics with their
   declared weights. Experts advise; their dissent is recorded. A rare user
   who cannot complete the task at all vetoes "good enough" for that flow,

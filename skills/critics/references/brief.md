@@ -68,7 +68,7 @@ Screens: [list]   Sizes: [list]   Known, do not report: [list]
 Evidence pack: [screens and deterministic checks already collected]
 [The same rules as for a critic.]
 Report at most 10 findings, worst first, each with: where, what is below standard, evidence (what you saw, with the screenshot), the standard or reason, concrete fix, weight (untrue or harmful / blocks the decision / should fix / polish).
-Mark anything that is fact, safety, law or accessibility as VETO with the standard cited; those are not voted on. Mark taste and trade-offs as ADVICE; the user critics vote on those.
+Mark each finding DEFECT (evidence-backed), ADVICE (taste and trade-offs; the user critics vote) or ESCALATE (fact, safety, law or accessibility concern, with the standard cited, to be verified before it can block a vote). Your title does not make a claim true; evidence does.
 End with what is already at standard and must not be lost, and what you did not get to.
 ```
 
