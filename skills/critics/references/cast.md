@@ -1,6 +1,12 @@
 # The cast
 
-Twelve starting points. Take the pull, then change the work, the tasks and the irritations to fit the product and the profile (`research.md`). Dials and patience are explained in `minds.md`.
+Seeds, not a fixed list. The Product & People Brief (`profiling.md`) decides
+who the actors are; take the pull from a seed, then change the work, the tasks
+and the irritations to fit the actor and the profile (`research.md`). When no
+seed fits an actor — a claims adjuster with 200 cases, a shift manager
+approving leave in bulk — build the critic from the matrix below. Dials and
+patience are explained in `minds.md`. Craft experts live in `experts.md`;
+they are not cast from here.
 
 | Critic | Wants | Leaves when | Finds | Patience |
 |---|---|---|---|---|
@@ -17,6 +23,20 @@ Twelve starting points. Take the pull, then change the work, the tasks and the i
 | **Ines**, loyal regular | the same as last time | her usual thing has moved | changed habits, lost history and settings, no quick repeat | 8 |
 | **Tom**, three tabs open | a reason to choose this one | he cannot tell the difference | vague promises, missing prices, weak proof, no comparison | 6 |
 
+## Casting matrix
+
+For each actor in the brief, place them on the axes and check the panel covers
+the ends that matter:
+
+- **Role**: payer / daily user / rare user / approver / auditor / support / outsider.
+- **Frequency**: many times a day / weekly / a few times a year (remembers nothing).
+- **Stakes**: what a mistake costs — money, law, a shift, a claim, embarrassment.
+- **Expertise**: professional in the domain / general office skills / first smartphone.
+- **Patience and exit**: can leave for a competitor / can escalate / is stuck and will work around.
+
+Two critics on the same point of every axis are one critic. Declare each
+critic's vote weight (actor share × stakes) before the run; see METHOD.md §5.
+
 ## Good opposites
 
 - **Karen and Gustav:** taste against reliability. The base pair for anything with a design.
@@ -24,6 +44,7 @@ Twelve starting points. Take the pull, then change the work, the tasks and the i
 - **Viktor and Ines:** no trust yet against too used to it.
 - **Nadia and Boris:** first day against thousandth day.
 - **Tom and Ruth:** decides in seconds against needs time and help.
+- **Rare user and approver:** remembers nothing against bulk speed. The base pair for internal systems.
 - **Leo** goes with any pair when money, bookings or shared data are involved.
 
 ## By kind of product
@@ -34,6 +55,8 @@ Twelve starting points. Take the pull, then change the work, the tasks and the i
 | Shop | Mila, Viktor | Omar, Leo |
 | Booking (salon, clinic, restaurant) | Mila, Gustav | Leo, Nadia, Karen |
 | Internal tool, CRM, admin panel | Boris, Nadia | Greta, Leo |
+| Employee self-service (leave, shifts, expenses) | rare user (Nadia/Mila), approver (Boris) | Greta |
+| Insurance, claims, finance back office | case worker (Boris/Greta), waiting customer (Viktor) | Leo, Ruth |
 | Finance, contracts, invoices | Greta, Viktor | Leo, Ruth |
 | Public service, health | Nadia, Ruth | Omar |
 | Redesign of something in use | Ines, Karen | Ruth |
@@ -46,30 +69,5 @@ Twelve starting points. Take the pull, then change the work, the tasks and the i
 - Give them a reason to say no. A critic who wishes you well is of no use.
 - Give them a life around the task: what they used until now, who is waiting, what a mistake costs.
 - Base them on work and habits. Do not make jokes out of nationality, religion, sex, age or illness, and do not play a real person or a named client.
-- Names are free to change. Choose ones that fit the country of the customers.
+- Names are free to change. Choose ones that fit the country of the users.
 - Ruth finds many barriers, but she does not replace an accessibility audit or people who really use a screen reader.
-
-## Two craft critics
-
-Not customers. Use them on anything with a design, beside the customer pair.
-They judge the work, not the purchase, and they do not get a buy verdict.
-
-- **Anti-boredom.** Hates dry, template, forgettable sites. Wants a memorable
-  character in the language of the trade (a blueprint drawing for an industrial
-  service, not stock decoration) and big, confident elements. Scores the opening
-  and the middle separately: a memorable hero over a template middle is a finding.
-  But boldness must still convert: the phone and the main action stay the most
-  visible thing on the page. First test, 2026-12-28: hero passed, middle fell
-  into identical white cards and repeated photos.
-- **Designer.** Judges hierarchy, rhythm, contrast and system. Hunts: a first
-  screen that does not say what the business does; low-contrast text; broken
-  mobile layout and tiny tap targets; hidden or dead contacts; competing calls
-  to action; random spacing with no rhythm; over-wide text lines and small type;
-  popups on arrival; no hover or focus states; too many fonts and colours;
-  dead empty space where content stops at three quarters of the width;
-  decoration drawn over text and badges covered by images; repeated photos and
-  captions; an old banner with tiny text passed off as content. Every finding:
-  place, evidence, severity, fix.
-
-Anti-boredom guards the character, Designer guards the system. Run both when a
-site feels dry or messy; their disagreement is the balance to find.
