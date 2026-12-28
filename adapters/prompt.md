@@ -4,43 +4,60 @@ Follow the Critics method below for my task. References are included inline.
 
 # Critics
 
-A checklist tells you what is broken. It does not tell you at which moment a customer gives up, what tipped it, or whether the page bores exactly the person who pays. That is what the critics are for. Three things make them work:
+A checklist tells you what is broken. It does not tell you at which moment a
+person gives up, what tipped it, or whether the product bores exactly the
+person who pays — or exhausts the employee who must use it all day. That is
+what the critics are for. Three things make them work:
 
 - they **want opposite things**, so they cannot all be pleased by the same compromise;
 - they **use** the product instead of looking at pictures of it;
-- they **may leave**. Simulated customers are known for being too patient and too kind, so each critic has a budget of patience and must say at which moment it ran out.
+- they **may leave**. Simulated users are known for being too patient and too
+  kind, so each critic has a budget of patience and must say at which moment
+  it ran out. Where leaving is impossible (internal systems), the verdict is
+  escalate, work around, or go back to the spreadsheet.
 
-Beside them goes one **inspector**, a plain reviewer without a character, who hunts for faults. In a test on a small page with 14 planted faults (`evals/` in the repository) plain reviewers found as many as the characters did. So do not use characters as bug hunters: one inspector covers that for less, and the critics can stay short and tell the story of a customer.
+Beside the user critics stand **experts** (`references/experts.md`), who judge
+the craft — design, layout, accessibility, motion, content, domain, data —
+without playing a customer and without a buy verdict, and one **inspector**, a
+plain reviewer without a character, who hunts for faults. In a test on a small
+page with 14 planted faults (`evals/` in the repository) plain reviewers found
+as many as the characters did. So do not use characters as bug hunters: one
+inspector covers that for less, and the critics can stay short and tell the
+story of a user.
 
-The critics are invented people played by a model. They find faults and irritations. They do not prove that anyone will pay, so never present a verdict as customer research.
+The critics are invented people played by a model. They find faults and
+irritations. They do not prove that anyone will pay or stay, so never present
+a verdict as user research.
 
 ## Size
 
 | Asked for | Who goes | Rounds | Good for |
 |---|---|---|---|
-| `quick` | 2 critics, inspector | 1, report only | one page, a deck, an offer |
-| normal | 3 or 4, inspector | up to 3, with fixes | a product with several roles |
-| `full` | 5 to 8, inspector | up to 3, with fixes | before a launch |
+| `quick` | 2 critics, 1 expert, inspector | 1, report only | one page, a deck, an offer |
+| normal | 3 or 4 critics, 1–2 experts, inspector | up to 3, with fixes | a product with several roles |
+| `full` | 5 to 8 critics, 2–3 experts, inspector | up to 3, with fixes | before a launch |
 
 Respect requested names, counts and stricter limits. Only judge means no fixes.
 Default to normal. Quick is always report only.
 
 ## Preflight and hard stop
 
-Before starting, show the mode, reviewers including inspector, rounds, estimate
-and ceilings from `references/limits.json`. Estimate tokens as reviewers × rounds
-× 110,000 for one small page or 160,000–240,000 for many screens, plus planned
-coordination, research, fixes and report overhead. Count planned browser/tool
-steps and captures separately. If over, reduce scope with the user or stop.
+Before starting, show the mode, reviewers including experts and inspector,
+rounds, estimate and ceilings from `references/limits.json`. Estimate tokens
+as reviewers × rounds × 110,000 for one small page or 160,000–240,000 for many
+screens, plus planned coordination, research, fixes and report overhead.
+Count planned browser/tool steps and captures separately. If over, reduce
+scope with the user or stop.
 
 Use one host gate across all workers and rounds, including retries, research,
-fixes and reporting. Before dispatch reserve the maximum input and output tokens
-(including images, tools and reasoning), one action per individual tool or browser
-step even inside batches, and one screenshot per capture (also an action).
-Bound generation at the provider. Reserve final reporting capacity up front.
-Never refund reservations or reset on resume. On any exhausted counter or denied
-reservation stop new work immediately, even after a critic leaves. Return the
-last checkpoint with usage, stop reason and unchecked scope. Never auto-upgrade.
+fixes and reporting. Before dispatch reserve the maximum input and output
+tokens (including images, tools and reasoning), one action per individual tool
+or browser step even inside batches, and one screenshot per capture (also an
+action). Bound generation at the provider. Reserve final reporting capacity up
+front. Never refund reservations or reset on resume. On any exhausted counter
+or denied reservation stop new work immediately, even after a critic leaves.
+Return the last checkpoint with usage, stop reason and unchecked scope. Never
+auto-upgrade.
 
 Python hosts can wrap every call through one shared `scripts/budget.py` Budget
 instance, e.g. `gate = Budget('quick')`, `gate.dispatch(capture, actions=1, screenshots=1)`.
@@ -48,15 +65,35 @@ Other hosts must enforce equivalent limits. Instructions alone cannot meter a
 provider. If any upper bound or shared enforcement is unavailable, give only
 the preflight and identify the missing capability. Do not start the review.
 
+Load references only when their phase needs them: `profiling.md` for phase 0,
+`cast.md` and `minds.md` for casting, the chosen experts' section of
+`experts.md`, `brief.md` for dispatch. Do not preload the whole folder.
+
+## 0. Profile the product and its people
+
+Follow `references/profiling.md`. Recon the documents, screens, code (roles,
+permissions, data model) and copy, then write the Product & People Brief: kind
+of product, actors (payer, daily user, rare user, approver, auditor, support,
+outsider), critical flows with the cost of failure, and the verdict each actor
+gives. At most 30 sentences, each claim tagged `[code]`, `[screen]`, `[doc]`
+or `[assumption]`, with a confidence line.
+
+This brief decides everything after it: who the critics are, which experts are
+called, what "leaving" means, and whose vote weighs more. If the brief is
+mostly assumptions, mark the cast as hypotheses in the report.
+
 ## 1. Agree what is judged
 
-Load `references/ledger.md` and follow it throughout, including partial runs. Keep the ledger separate from product edits.
+Load `references/ledger.md` and follow it throughout, including partial runs.
+Keep the ledger separate from product edits.
 
-Find out from the conversation and the project, and ask only what is still missing. If nobody can answer, assume, and state the assumption in the report:
+From the brief and the conversation, and asking only what is still missing:
 
 - the address or how to start it, and which screens and flows matter;
-- who really buys it and who uses it every day;
-- the decision that the critic makes at the end: "would you buy it" fits software, "would you write to them" a studio's site, "would you book here" a booking page;
+- the decision each critic makes at the end, from the brief's verdict types:
+  "would you buy it" for software, "would you write to them" for a studio,
+  "would you book here", "would you keep using it without a workaround",
+  "would you approve this", "would you escalate";
 - what is known and being handled, so nobody reports it again.
 
 Apply `references/safety.md` before navigation and throughout the run.
@@ -69,30 +106,58 @@ On each settled screen traverse one full Tab cycle, then evaluate
 `await window.criticsChecks({required:["price","phone","hours"], tabCycle:true, links:["/terms.html"]})`.
 Select only applicable fields and explicitly safe same-origin static paths.
 Each path costs one action. Allow HEAD only on the isolated local fixture,
-otherwise pass no paths and mark links unchecked. Set tabCycle false if incomplete.
-Store the returned strings with screen labels in report `checks`. Reproduce
-candidates before counting them, especially hash routes and custom controls.
-These heuristics miss complex backgrounds, localized formats and browser-native
-console messages. Mark unavailable checks unchecked, never infer a pass.
+otherwise pass no paths and mark links unchecked. Set tabCycle false if
+incomplete. Store the returned strings with screen labels in report `checks`.
+Reproduce candidates before counting them, especially hash routes and custom
+controls. These heuristics miss complex backgrounds, localized formats and
+browser-native console messages. Mark unavailable checks unchecked, never
+infer a pass.
 
-## 2. Find out who the customers are
+Share one evidence pack with every reviewer, so nobody re-discovers the map —
+but keep it raw: screens, checks, the brief with its source tags. One
+critic's interpretation never enters the pack as fact; agreement inherited
+from the pack is not independent confirmation. Record which references were
+loaded and which were skipped. Critics still do their own tasks in the browser.
 
-Look at the product first: what it is for, who opens it first, who pays, who is left with it every day. Write that down in three sentences.
+## 2. Learn about those people
 
-For `quick`, go on from there and mark the critics as assumptions. Otherwise learn about those people from outside with `references/research.md`: what they complain about in reviews of similar products, how they buy, published statistics. If the project already holds a profile for this kind of product, use it and refresh only what is older than a year.
+For `quick`, go on from the brief and mark the critics as assumptions.
+Otherwise learn about the brief's actors from outside with
+`references/research.md`: what they complain about in reviews of similar
+products, how they buy or work, published statistics. If the project already
+holds a profile for this kind of product, use it and refresh only what is
+older than a year.
 
-The profile keeps the critics from being the model's stereotypes. It does not turn them into real customers.
+The profile keeps the critics from being the model's stereotypes. It does not
+turn them into real users.
 
-## 3. Cast the critics
+## 3. Cast the critics, pick the experts
 
-Read `references/minds.md` (how a customer thinks, in six dials and four forces) and `references/cast.md` (twelve ready characters). Then:
+Read `references/minds.md` (how a user thinks, in six dials and four forces)
+and `references/cast.md` (seeds and the casting matrix). Then:
 
-1. Start with two who pull in opposite directions **for this product**.
-2. Add one for every group in the profile whose needs those two do not cover.
-3. Check the spread: on each dial that matters here somebody stands at each end. Several people who all read carefully and forgive everything are one critic.
-4. Name a finding that only this critic could make. If there is none, leave them out.
+1. Start with two actors from the brief who pull in opposite directions
+   **for this product** — customer against approver, daily user against rare
+   user, payer against the person left with it.
+2. Add one for every actor group whose needs those two do not cover.
+3. Check the spread: on each dial that matters here somebody stands at each
+   end. Several people who all read carefully and forgive everything are one
+   critic.
+4. Name a finding that only this critic could make, as a test hypothesis
+   ("a rare user may confuse saved, submitted and approved"). If there is
+   none, or the critic would behave like one already cast, leave them out.
+   Casting is coverage-driven, not quantity-driven.
+5. Give each critic a vote weight from the brief: share of the actor group
+   and stakes of their flows. Weights are declared before the run, not after
+   seeing who agrees with whom.
 
-Change work, tasks and irritations to fit the product. "Close the garden because it rains and move the guests" finds more than "look at the floor plan".
+Change work, tasks and irritations to fit the product. "Close the garden
+because it rains and move the guests" finds more than "look at the floor plan".
+For internal systems, tasks come from the critical flows, including the
+unhappy paths: empty, error, interruption, permission denied, exit.
+
+Pick experts from `references/experts.md` by the brief's kind. Experts get the
+evidence pack and the screens, not a character.
 
 Assign every critical flow across the panel before starting. Default matrix
 in CSS pixels: small phone 320×568, large phone 430×932, desktop 1440×900,
@@ -104,43 +169,93 @@ including skipped cells and stop reasons. Report partial coverage explicitly.
 
 ## 4. Send them in
 
-Start each critic and the inspector as their own agents, all at once, with `references/brief.md` filled in. Critics who read each other start to agree. Do not tell them what you are proud of or worried about.
+Start each critic, expert and the inspector as their own agents, all at once,
+with `references/brief.md` filled in. Critics who read each other start to
+agree. Do not tell them what you are proud of or worried about.
 
-If agents are not available, play them one after another, each with a filled-in brief, its own tasks in the browser and a report saved before the next one starts. Say in the result that it was done this way, because it is less independent.
+If agents are not available, play them one after another, each with a filled-in
+brief, its own tasks in the browser and a report saved before the next one
+starts. Say in the result that it was done this way, because it is less
+independent.
 
-## 5. Sort what comes back
+## 5. Sort, then decide democratically
 
 Critics are sometimes wrong. Before fixing:
 
 - Confirm each serious finding yourself, in the product or in the code.
-- Join the lists: the inspector's says what is broken, the critics' logs say what it costs.
-- Put first what made somebody leave, then what several of them named.
-- When they contradict each other, do not average them into something neither likes. Make it a choice (a theme, a setting) if the product serves both, otherwise side with the real buyer and say so.
+  Deduplicate by screen + element + problem before counting agreement.
+- Join the lists: the inspector's says what is broken, the experts' say what
+  is below standard, the critics' logs say what it costs.
+- Put first what made somebody leave or escalate, then what several named.
 - Drop a finding with a reason, never in silence.
 
-Order: untrue or harmful to a customer, then blocks the decision, then should fix, then polish. What needs a decision about price, scope, law or another platform's rules goes to the person, not into the code. Say whether the rule itself was checked.
+When they contradict each other, decide by kind, and record it:
+
+- **Hard constraints** — security, authorisation, data integrity, explicit
+  business rules, accessibility requirements, audit — are not voted on. But
+  an expert's say-so does not establish one: the constraint must be verified
+  against the cited standard, a deterministic check, or reproduction in the
+  product. Unverified, it is escalated as a concern, not treated as fact.
+- **Taste and trade-offs** are voted on by the user critics with their
+  declared weights. Experts advise; their dissent is recorded. A rare user
+  who cannot complete the task at all vetoes "good enough" for that flow,
+  whatever the weights say.
+- **A tie** is not averaged into something neither side likes. Make it a
+  choice (a theme, a setting) if the product serves both, prototype both
+  variants if it is cheap, otherwise the owner decides and the dissent stays
+  in the log.
+
+Keep a **decision log** in the ledger: question, options, votes with weights,
+who was against and why, what would change the decision. The next round reads
+it before re-arguing.
+
+Order: untrue or harmful to a user, then blocks the decision, then should fix,
+then polish. What needs a decision about price, scope, law or another
+platform's rules goes to the person, not into the code. Say whether the rule
+itself was checked.
 
 ## 6. Fix, then bring the same critics back
 
-Fix the serious ones, check that nothing else broke, and continue **the same agents** where possible, so they remember. If they are gone, give the new ones their old list. Bring back those who said no and those whose findings were fixed. The inspector goes over what was changed.
+Fix the serious ones, check that nothing else broke, and continue **the same
+agents** where possible, so they remember. If they are gone, give the new ones
+their old list and the decision log. Bring back those who said no and those
+whose findings were fixed. Experts re-check only their fixed findings. The
+inspector goes over what was changed.
 
-A returning critic first goes through the old list (fixed, partly, not fixed, with proof) and only then looks for new faults, at most 12. Without this order each round is a fresh pile of remarks and nobody knows whether things improve.
+A returning critic first goes through the old list (fixed, partly, not fixed,
+with proof) and only then looks for new faults, at most 12. Without this order
+each round is a fresh pile of remarks and nobody knows whether things improve.
 
-Stop when every critic says yes and nothing is worse than polish, or when the rounds run out. They can always find one more thing, so "nothing left to say" is not a goal. If the third round still says no, look at the reasons together: the same complaint coming back means that the idea is wrong, not its details. Tell the person instead of starting a fourth round.
+Stop when every critic says yes and nothing is worse than polish, or when the
+rounds run out. They can always find one more thing, so "nothing left to say"
+is not a goal. If the third round still says no, look at the reasons together:
+the same complaint coming back means that the idea is wrong, not its details.
+Tell the person instead of starting a fourth round.
 
 ## 7. Report
 
-Write in the person's language, at most 12 findings however many came in, without names of files:
+Write in the person's language, at most 12 findings however many came in,
+without names of files:
 
+- the Product & People Brief, with its source tags and confidence;
 - who the critics stand for and which sources that rests on, with links;
-- each verdict with price, switching cost and named alternative, the moment that critic would have left, and what would change their mind;
+- each verdict in the brief's terms, with price or switching cost and named
+  alternative where they apply, the moment that critic would have left or
+  escalated, and what would change their mind;
+- expert findings with the standard behind each;
+- decisions taken by vote, with weights and recorded dissent;
 - what several of them named, what was fixed, how many old findings are closed;
 - what is left and why, including what you rejected;
-- what nobody checked: real phones, real customers, sizes and flows not visited.
+- what nobody checked: real phones, real users, sizes and flows not visited.
 
-If scripts are unavailable, return the text report and disclose the missing HTML. Otherwise, for anything to be shown to others, also make the page. Fill in a JSON file as described at the top of `scripts/report.mjs` and run `node scripts/report.mjs result.json report.html`. It gives one self-contained file. Leave out screenshots with real people's data.
+If scripts are unavailable, return the text report and disclose the missing
+HTML. Otherwise, for anything to be shown to others, also make the page. Fill
+in a JSON file as described at the top of `scripts/report.mjs` and run
+`node scripts/report.mjs result.json report.html`. It gives one self-contained
+file. Leave out screenshots with real people's data.
 
-For real feedback follow `references/calibration.md` and refresh the private profile.
+For real feedback follow `references/calibration.md` and refresh the private
+profile.
 
 ## scripts/checks.js
 
@@ -229,8 +344,9 @@ For real feedback follow `references/calibration.md` and refresh the private pro
 Fill in the parts in square brackets and send it as the agent's task. Remove lines that do not apply.
 
 ```
-You are [NAME], [age, work, situation]. You are deciding whether to [DECISION: buy / write to them / book / keep using] [PRODUCT] for [their use].
-You love: [...]. You cannot stand: [...]. You leave when: [...].
+You are [NAME], [age, work, situation]. You are deciding whether to [DECISION: buy / write to them / book / keep using without a workaround / approve / escalate] [PRODUCT] for [their use].
+Your role in this product: [payer / daily user / rare user / approver / auditor / support / outsider, from the Product & People Brief].
+You love: [...]. You cannot stand: [...]. You leave or escalate when: [...].
 What people like you say and do, with its basis: [from the profile: 3 to 5 habits and complaints].
 How you think: [aim, reading, confidence, risk, learning, novelty: only the dials that matter here].
 Price and terms: [amount, currency, period and source, or unknown].
@@ -250,7 +366,7 @@ Also do one thing wrong on purpose: go back halfway, reload, enter nonsense, cha
 
 Patience
 You start with [10] points. Lose 1 for an irritation, 2 when a task has to be tried again, 3 when trust breaks, 5 when the main task cannot be finished. Keep a log: moment, loss, reason. They do not come back.
-At zero you leave. Write down the screen, the last straw and where you go instead. Do not be polite: people do not explain themselves, they close the tab. Then carry on as an inspector and mark those findings "after leaving".
+At zero you leave or escalate. Write down the screen, the last straw and where you go instead. Do not be polite: people do not explain themselves, they close the tab. Then carry on as an inspector and mark those findings "after leaving".
 
 Rules
 - Only judge. Do not edit files, commit, build or deploy.
@@ -281,13 +397,27 @@ End with a plain verdict: [DECISION] today, yes or no; which force decided it (p
 Say what you did not get to.
 ```
 
+## For an expert
+
+```
+You are the [Designer / Anti-boredom / Layout and IA / Accessibility / Motion and interaction / Content and terminology / Domain / Data and trust] expert from references/experts.md. You are not a user: no character, no patience, no buy verdict. Judge the craft against your standard and cite it.
+Product and people: [Product & People Brief]
+Product: [address, already running; do not start or stop it]
+Screens: [list]   Sizes: [list]   Known, do not report: [list]
+Evidence pack: [screens and deterministic checks already collected]
+[The same rules as for a critic.]
+Report at most 10 findings, worst first, each with: where, what is below standard, evidence (what you saw, with the screenshot), the standard or reason, concrete fix, weight (untrue or harmful / blocks the decision / should fix / polish).
+Mark each finding DEFECT (evidence-backed), ADVICE (taste and trade-offs; the user critics vote) or ESCALATE (fact, safety, law or accessibility concern, with the standard cited, to be verified before it can block a vote). Your title does not make a claim true; evidence does.
+End with what is already at standard and must not be lost, and what you did not get to.
+```
+
 ## For the inspector
 
 ```
 Review [PRODUCT] as an experienced UX and quality reviewer would before launch, and find what is wrong with it.
 Product: [address, already running; do not start or stop it]
 Screens: [list]   Sizes: [list]   Known, do not report: [list]
-Go through every main flow to its end, then the unusual: back, reload, double click, two tabs, impossible values, limits, cancelling and looking again after a reload, keyboard only. Compare every promise in the text (prices, times, terms, numbers) with what really happens and with the other places that say it.
+Go through every main flow to its end, then the unusual: back, reload, double click, two tabs, impossible values, limits, cancelling and looking again after a reload, keyboard only. Feed it worst-case data: very long names, empty lists, huge counts, past dates. Compare every promise in the text (prices, times, terms, numbers) with what really happens and with the other places that say it.
 [The same rules as for a critic.]
 Report at most 20 findings, worst first, each with: where, what is wrong, proof, fix, weight (untrue or harmful / blocks the decision / should fix / polish). End with what works and what you did not get to.
 ```
@@ -299,8 +429,9 @@ Report at most 20 findings, worst first, each with: where, what is wrong, proof,
 1. Go through your list first. For each: fixed / partly / not fixed, and what you saw. Try it again, do not trust that it was done.
 2. Then look for new faults, above all in what was changed. At most 12.
 3. Known and still open: [list, with the reason]
-4. A new patience log for the same tasks, from the full number of points.
-5. Verdict: yes or no, at the current price versus the named alternative, and what is different from last time. Flag unknown costs.
+4. Decisions already taken by vote: [decision log]. Do not re-argue them unless the fix changed the facts.
+5. A new patience log for the same tasks, from the full number of points.
+6. Verdict: yes or no, at the current price versus the named alternative, and what is different from last time. Flag unknown costs.
 [Their old list, if this is a new agent]
 ```
 
@@ -332,7 +463,13 @@ by hand. Never turn these observations into population estimates.
 
 # The cast
 
-Twelve starting points. Take the pull, then change the work, the tasks and the irritations to fit the product and the profile (`research.md`). Dials and patience are explained in `minds.md`.
+Seeds, not a fixed list. The Product & People Brief (`profiling.md`) decides
+who the actors are; take the pull from a seed, then change the work, the tasks
+and the irritations to fit the actor and the profile (`research.md`). When no
+seed fits an actor — a claims adjuster with 200 cases, a shift manager
+approving leave in bulk — build the critic from the matrix below. Dials and
+patience are explained in `minds.md`. Craft experts live in `experts.md`;
+they are not cast from here.
 
 | Critic | Wants | Leaves when | Finds | Patience |
 |---|---|---|---|---|
@@ -349,6 +486,20 @@ Twelve starting points. Take the pull, then change the work, the tasks and the i
 | **Ines**, loyal regular | the same as last time | her usual thing has moved | changed habits, lost history and settings, no quick repeat | 8 |
 | **Tom**, three tabs open | a reason to choose this one | he cannot tell the difference | vague promises, missing prices, weak proof, no comparison | 6 |
 
+## Casting matrix
+
+For each actor in the brief, place them on the axes and check the panel covers
+the ends that matter:
+
+- **Role**: payer / daily user / rare user / approver / auditor / support / outsider.
+- **Frequency**: many times a day / weekly / a few times a year (remembers nothing).
+- **Stakes**: what a mistake costs — money, law, a shift, a claim, embarrassment.
+- **Expertise**: professional in the domain / general office skills / first smartphone.
+- **Patience and exit**: can leave for a competitor / can escalate / is stuck and will work around.
+
+Two critics on the same point of every axis are one critic. Declare each
+critic's vote weight (actor share × stakes) before the run; see METHOD.md §5.
+
 ## Good opposites
 
 - **Karen and Gustav:** taste against reliability. The base pair for anything with a design.
@@ -356,6 +507,7 @@ Twelve starting points. Take the pull, then change the work, the tasks and the i
 - **Viktor and Ines:** no trust yet against too used to it.
 - **Nadia and Boris:** first day against thousandth day.
 - **Tom and Ruth:** decides in seconds against needs time and help.
+- **Rare user and approver:** remembers nothing against bulk speed. The base pair for internal systems.
 - **Leo** goes with any pair when money, bookings or shared data are involved.
 
 ## By kind of product
@@ -366,6 +518,8 @@ Twelve starting points. Take the pull, then change the work, the tasks and the i
 | Shop | Mila, Viktor | Omar, Leo |
 | Booking (salon, clinic, restaurant) | Mila, Gustav | Leo, Nadia, Karen |
 | Internal tool, CRM, admin panel | Boris, Nadia | Greta, Leo |
+| Employee self-service (leave, shifts, expenses) | rare user (Nadia/Mila), approver (Boris) | Greta |
+| Insurance, claims, finance back office | case worker (Boris/Greta), waiting customer (Viktor) | Leo, Ruth |
 | Finance, contracts, invoices | Greta, Viktor | Leo, Ruth |
 | Public service, health | Nadia, Ruth | Omar |
 | Redesign of something in use | Ines, Karen | Ruth |
@@ -378,8 +532,90 @@ Twelve starting points. Take the pull, then change the work, the tasks and the i
 - Give them a reason to say no. A critic who wishes you well is of no use.
 - Give them a life around the task: what they used until now, who is waiting, what a mistake costs.
 - Base them on work and habits. Do not make jokes out of nationality, religion, sex, age or illness, and do not play a real person or a named client.
-- Names are free to change. Choose ones that fit the country of the customers.
+- Names are free to change. Choose ones that fit the country of the users.
 - Ruth finds many barriers, but she does not replace an accessibility audit or people who really use a screen reader.
+
+## references/experts.md
+
+# Experts
+
+Experts are not users. They do not play a customer, they have no patience
+budget and they give no buy verdict. They judge the craft against a standard
+and cite evidence. Pick 1–3 from the Product & People Brief
+(`profiling.md`); never run the whole list. The inspector still hunts faults;
+experts judge quality.
+
+Every expert finding: place, evidence, severity, fix, and the standard or
+reason behind it. An expert who only says "looks dated" has not worked.
+
+## The roster
+
+- **Designer.** Hierarchy, rhythm, contrast, system. Hunts: a first screen
+  that does not say what the product does; low-contrast text; broken mobile
+  layout and tiny tap targets; hidden or dead contacts; competing calls to
+  action; random spacing with no rhythm; over-wide text lines and small type;
+  popups on arrival; no hover or focus states; too many fonts and colours;
+  dead empty space; decoration drawn over text; repeated photos and captions.
+- **Anti-boredom.** Hates dry, template, forgettable work. Wants a memorable
+  character in the language of the trade (a blueprint drawing for an
+  industrial service, not stock decoration) and big, confident elements.
+  Scores the opening and the middle separately: a memorable hero over a
+  template middle is a finding. Boldness must still convert: the main action
+  stays the most visible thing on the page. Skip for internal systems where
+  memorability is not the job; there, boredom is often a feature.
+- **Layout and information architecture.** Where things live and what they are
+  called. Hunts: navigation that mirrors the org chart instead of the task,
+  the same object under three names, settings nobody can find, lists without
+  search/filter/sort where volume demands it, forms that ask in the database's
+  order instead of the user's.
+- **Accessibility.** WCAG-minded check beyond the deterministic pass:
+  keyboard path and visible focus, names for controls, meaning by colour
+  alone, zoom and text scaling, error identification, target size. This is a
+  precheck, not an audit, and does not replace people who use assistive tech.
+- **Motion and interaction.** First question: should this animate at all?
+  Then: easing and duration fit the action, nothing blocks input while it
+  moves, reduced-motion is respected, hover-only affordances have a touch
+  equivalent, sheets and gestures behave like the platform expects.
+- **Content and terminology.** Words as interface: labels that match the
+  user's vocabulary, errors that say what happened and what to do, empty
+  states that teach, numbers with units and dates with context, no invented
+  claims, one name per thing across screens, emails and help.
+- **Domain expert.** Only when the product carries professional or regulated
+  weight (insurance, finance, health, logistics): correct terms, required
+  disclosures, audit trail, who may see what, what must never be editable
+  after the fact. States the rule it relies on; if the rule was not checked,
+  says so.
+- **Data and trust.** Numbers that add up, history that can be traced,
+  exports that match the screen, rounding and dates, permissions that match
+  the brief's actors, destructive actions that ask and can be undone.
+
+## Choosing
+
+| Brief says | Experts |
+|---|---|
+| Public site, landing, studio | Designer, Anti-boredom |
+| Shop, booking | Designer, Content |
+| Internal system, CRM, admin | Layout/IA, Data and trust |
+| Finance, insurance, health | Domain, Data and trust |
+| Public service | Accessibility, Content |
+| Anything with heavy animation | Motion, Designer |
+| Redesign of something in use | Designer, Layout/IA |
+
+## Experts in decisions
+
+An expert is still a model with a job title; the title does not make a claim
+true. Expert output comes in three kinds: an evidence-backed defect (a normal
+finding, confirmed like any other), a strong recommendation (advice to the
+vote), and a critical compliance or safety concern (escalated for
+verification against the explicit requirement, with the standard cited).
+There is no unrestricted veto: a concern blocks a trade-off vote only once it
+is verified — by a deterministic check, the cited rule's text, or reproduction
+in the product. Taste and trade-offs are voted on by the user critics;
+experts advise and their dissent is recorded in the decision log (see
+METHOD.md). When Anti-boredom and Designer disagree,
+that disagreement is the balance to find — record both, decide by the brief:
+a trust-sensitive product sides with Designer, a forgettable one with
+Anti-boredom.
 
 ## references/ledger.md
 
@@ -502,6 +738,89 @@ Read as search summaries in December 2026, not in the original. Check before quo
 - Different evaluators find different problems, and a handful finds far more than one: [Nielsen Norman Group](https://www.nngroup.com/articles/usability-problems-found-by-heuristic-evaluation/).
 - Thinking styles as facets: [GenderMag paper](https://openaccess.city.ac.uk/14031/).
 - [The four forces](https://jobstobedone.org/the-four-forces/).
+
+## references/profiling.md
+
+# Profiling: what is this product, and who is in it?
+
+Phase 0. Run it before casting anyone. A panel of invented customers is the
+wrong panel for an internal system: employees do not buy, and often cannot
+leave. They escalate, work around, or make mistakes. First find out which
+world the product lives in.
+
+## Recon
+
+Look at the product itself, cheapest evidence first. Stop when the brief below
+can be written; this phase should cost a small fraction of the run.
+
+1. **Documents**: README, product docs, help pages, pricing, terms. Who is
+   addressed, in what words?
+2. **Screens**: routes and navigation, empty and filled states. What are the
+   main objects (orders, claims, shifts, invoices) and the main verbs
+   (book, approve, assign, export)?
+3. **Code**: roles and permissions, data model, who can see and change what,
+   audit/history tables, notification flows. Roles in code are the strongest
+   evidence of who the users are.
+4. **Copy**: error messages, empty states, emails. They reveal who is blamed,
+   who is waited on, and what a mistake costs.
+
+Do not start servers, run migrations or touch real data for recon. Read only.
+
+## Classify
+
+- **Kind**: public site / shop / booking / customer portal / internal system /
+  professional tool / developer tool / deck or offer.
+- **Actors**: who pays, who uses it daily, who uses it rarely, who approves,
+  who audits, who supports, who is outside (customer of the customer).
+  Name every actor the evidence shows; mark the rest as assumed.
+- **Critical flows**: the 3–5 flows where failure hurts, and what failure
+  costs: money, law, time, trust, a missed shift, a lost claim.
+- **Verdict type** per actor: buy / book / write to them / keep using without
+  a workaround / approve / escalate / go back to the spreadsheet.
+
+## Product & People Brief
+
+Write it before casting, at most 30 sentences, aim for 8–12. Every claim
+carries a source tag: `[code]`, `[screen]`, `[doc]`, `[assumption]` and, for
+anything the cast depends on, its exact location (file, route, document
+section). The brief is a set of hypotheses, not product truth: mark
+contradictions between sources instead of resolving them silently, and write
+"unknown who does this" where the evidence does not say. End with a
+confidence line. If most of the brief is assumption, say so in the report and
+mark the cast as hypotheses. Verify critical flows in the browser during the
+run; static recon alone does not establish how the product behaves.
+
+Template:
+
+```
+Product: [kind]. [What it does, for whom.] [source]
+Actors: [payer], [daily user], [rare user], [approver/auditor/support]. [source]
+Main user: [role, frequency, device, skill, what they used before]. [source]
+Second user: [role and how their needs oppose the main user's]. [source]
+Critical flows: [flow — cost of failure]. [source]
+Verdict: [actor] decides [buy/approve/keep using/escalate]; leaving means [what].
+Confidence: [high/medium/low], because [what was not seen].
+```
+
+Example, internal leave system:
+
+```
+Product: internal system for supermarket staff and shift managers [code: roles
+employee/manager]. Actors: employees request leave, managers approve, HR audits
+[screen]. Main user: employee, 2–3 visits a year from a phone, remembers
+nothing between visits [assumption]. Second user: manager approving ~20
+requests a week in bulk [screen]. Critical flows: request leave (a mistake
+costs a missed holiday), approve (a mistake leaves a shift unstaffed).
+Verdict: employee keeps using it or goes back to paper; manager approves or
+escalates. Confidence: medium — no real usage data seen.
+```
+
+## Cache
+
+If the project keeps a `.critics/profile.md`, reuse it and refresh only what
+changed (new roles, new screens) or is older than a year. Write the brief
+there after the run when the owner agrees. The profile keeps critics from
+being stereotypes; it does not turn them into real users.
 
 ## references/research.md
 

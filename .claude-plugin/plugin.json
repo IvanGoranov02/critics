@@ -1,10 +1,10 @@
 {
   "name": "critics",
-  "version": "1.0.0",
-  "description": "A cast of invented customers with opposite needs uses your product in a real browser, walks away when it annoys them, and tells you why.",
+  "version": "1.1.0",
+  "description": "Profiles your product and its people, then sends invented users with opposite needs and craft experts into it in a real browser; they leave or escalate when patience runs out and tell you why.",
   "author": { "name": "iGoranov", "url": "https://igoranov.com" },
   "homepage": "https://github.com/IvanGoranov02/critics",
   "repository": "https://github.com/IvanGoranov02/critics",
   "license": "MIT",
-  "keywords": ["personas", "ux", "usability", "customer-feedback", "review", "qa", "browser", "landing-page"]
+  "keywords": ["personas", "ux", "usability", "user-feedback", "review", "qa", "browser", "internal-tools"]
 }
