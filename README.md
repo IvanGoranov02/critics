@@ -63,7 +63,7 @@ Say what you want in plain words:
 
 We put 14 faults in a small page and sent three critics and three plain reviewers. **The critics did not find more faults.** Nearly everybody found all of them. The critics added what the others did not say: where each customer gives up and what would bring them back. So the skill now uses one plain inspector for faults and critics for the decision. [Numbers and weak points of the test](evals/README.md).
 
-An [internal-system eval](evals/internal/key.md) — employee leave and approvals, 14 planted permission, arithmetic and workflow faults — now tests whether profiling and experts aim the panel at the right people. No results yet; run it and open an issue, also when it is bad.
+An [internal-system eval](evals/internal/key.md) — employee leave and approvals, 14 planted permission, arithmetic and workflow faults — now tests whether profiling and experts aim the panel at the right people. Pilot result, 28 December 2026: all four arms — plain reviewer included — found all 14. The fixture is too easy to separate them; profiling changed the diagnosis (right actors, escalate verdicts), not the detection. [Numbers and limits](evals/internal/results.md).
 
 ## What it is not
 
