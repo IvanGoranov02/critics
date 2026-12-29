@@ -33,6 +33,29 @@ class Contracts(unittest.TestCase):
         with self.assertRaises(ValueError):
             Budget('quick').dispatch(self.fail, actions=-1)
 
+    def test_web_copy_value_contract(self):
+        roster = (skill / 'references/experts.md').read_text()
+        brief = (skill / 'references/brief.md').read_text()
+        prompt = (root / 'adapters/prompt.md').read_text()
+        self.assertIn('Web copy value (ruthless editor)', roster)
+        self.assertIn('Web copy value / Domain', brief)
+        self.assertIn('make Web copy value the priority', roster)
+        self.assertIn('add a reviewer, round or budget automatically', roster)
+        self.assertIn('Remove\n  it entirely, not a shorter version', roster)
+        examples = roster.split('Regression examples')[1].split('## Choosing')[0]
+        decisions = {line.split('|')[1].strip(): line.split('|')[3].strip()
+                     for line in examples.splitlines() if line.startswith('| “')}
+        self.assertEqual(decisions, {
+            '“Your success is our passion.”': 'DELETE',
+            '“Built using our innovative architecture.”': 'DELETE',
+            '“All numbers in this chart are demo data.”': 'MERGE',
+            '“Demo data — these are not actual results.”': 'KEEP',
+            '“€49/month, cancel anytime.”': 'KEEP',
+            '“Enter a valid email address.”': 'KEEP',
+        })
+        self.assertIn(roster, prompt)
+        self.assertIn(brief, prompt)
+
     def test_handoff(self):
         sample = (skill / 'references/ledger.md').read_text().split('```json')[1].split('```')[0]
         with tempfile.TemporaryDirectory() as project:

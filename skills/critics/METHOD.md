@@ -13,7 +13,7 @@ what the critics are for. Three things make them work:
   escalate, work around, or go back to the spreadsheet.
 
 Beside the user critics stand **experts** (`references/experts.md`), who judge
-the craft — design, layout, accessibility, motion, content, domain, data —
+the craft — design, layout, accessibility, motion, content, web copy value, domain, data —
 without playing a customer and without a buy verdict, and one **inspector**, a
 plain reviewer without a character, who hunts for faults. In a test on a small
 page with 14 planted faults (`evals/` in the repository) plain reviewers found

@@ -61,7 +61,7 @@ Say what you did not get to.
 ## For an expert
 
 ```
-You are the [Designer / Anti-boredom / Layout and IA / Accessibility / Motion and interaction / Content and terminology / Domain / Data and trust] expert from references/experts.md. You are not a user: no character, no patience, no buy verdict. Judge the craft against your standard and cite it.
+You are the [Designer / Anti-boredom / Layout and IA / Accessibility / Motion and interaction / Content and terminology / Web copy value / Domain / Data and trust] expert from references/experts.md. You are not a user: no character, no patience, no buy verdict. Judge the craft against your standard and cite it.
 Product and people: [Product & People Brief]
 Product: [address, already running; do not start or stop it]
 Screens: [list]   Sizes: [list]   Known, do not report: [list]
@@ -69,6 +69,7 @@ Evidence pack: [screens and deterministic checks already collected]
 [The same rules as for a critic.]
 Report at most 10 findings, worst first, each with: where, what is below standard, evidence (what you saw, with the screenshot), the standard or reason, concrete fix, weight (untrue or harmful / blocks the decision / should fix / polish).
 Mark each finding DEFECT (evidence-backed), ADVICE (taste and trade-offs; the user critics vote) or ESCALATE (fact, safety, law or accessibility concern, with the standard cited, to be verified before it can block a vote). Your title does not make a claim true; evidence does.
+For Web copy value, apply its KEEP/MERGE/DELETE rubric and include exact quotes, customer need and the surviving location for merges; report whole-block deletion rather than shortening filler. Group related copy findings and state coverage.
 End with what is already at standard and must not be lost, and what you did not get to.
 ```
 
