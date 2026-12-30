@@ -48,7 +48,8 @@ to its first screen. Waiting for a page to load is not a step. The
 coordinator's share pays for profiling, one look at every screen and dialog
 of the planned flows (the lists of allowed and forbidden controls come from
 it), the deterministic pass, confirming the serious findings and the
-report. Keep at least half of the coordinator's steps for confirming. Plan
+report. Keep at least half of the coordinator's steps for repeating the serious
+findings. Plan
 this share, do not borrow it from the reviewers. A verifier is one more
 reviewer with one reviewer's share. Where the ceiling leaves room, put it in
 the preflight. In `quick` there is no room: offer it after the report as a
@@ -72,14 +73,18 @@ Limits work in one of two ways. Say in the preflight which one applies.
   takes that worker's share as lower limits:
   `Budget('quick', tokens=160000, actions=35, screenshots=6)`.
 - **Counted.** Where the host cannot meter, every brief carries that worker's
-  share and the step from which it only repeats (three quarters of the
-  share). The worker counts each tool or browser step and each capture,
-  stops looking for new things at that step, stops altogether at its share
-  and ends its report with what it used and what it did not reach. The coordinator adds the counts after every report and starts no
-  new worker once a ceiling for the run is reached. A worker cannot count
+  share. A step is every call, a failed one too, and every step inside a
+  batch; waiting is not a step. The worker counts its steps and captures,
+  stops at its share and ends its report with what it used and what it did
+  not reach. Workers count low. Where the host keeps a record of calls, the
+  coordinator counts from that record after every report, puts that number
+  under `usage` and names in `unchecked` who went over its share. Without a
+  record it adds the workers' own counts and says so. It starts no new
+  worker once a ceiling for the run is reached. A worker cannot count
   its own tokens: take them from the host's usage figures when the worker
-  returns, and say so where the host shows none. Put "limits were counted by
-  the reviewers, not enforced" into the report's `unchecked`.
+  returns, and say so where the host shows none. Put into the report's `unchecked` that the limits
+  were not enforced, and whether the counts come from the host's record or
+  from the reviewers.
 
 In both ways, on an exhausted counter stop new work immediately, even after a
 critic leaves. Return the last checkpoint with usage, stop reason and
@@ -177,9 +182,11 @@ and `references/cast.md` (seeds and the casting matrix). Then:
    ("a rare user may confuse saved, submitted and approved"). If there is
    none, or the critic would behave like one already cast, leave them out.
    Casting is coverage-driven, not quantity-driven.
-5. Give each critic a vote weight from the brief: share of the actor group
-   and stakes of their flows. Weights are declared before the run, not after
-   seeing who agrees with whom.
+5. Where two or more critics judge the same flow, give each a vote weight
+   from the brief: share of the actor group and stakes of their flows.
+   Weights are declared before the run, not after seeing who agrees with
+   whom. With one critic per flow, as in `quick`, nobody votes: leave the
+   weights out.
 
 Cast only critics whose role an available sign-in can play, and tell each
 one which role it is signed in as. A role nobody can sign in as is read from
@@ -214,7 +221,9 @@ including skipped cells and stop reasons. Report partial coverage explicitly.
 
 Start each critic, expert and the inspector as their own agents, all at once,
 with `references/brief.md` filled in. Read a worker's report only after the
-worker has returned: a file read earlier may be an older version. Critics who read each other start to
+worker has returned: a file read earlier may be an older version. If a
+report says that a forbidden control was touched, follow
+`references/safety.md` before reading anything else. Critics who read each other start to
 agree. Do not tell them what you are proud of or worried about.
 
 Keep the run in one folder under `.critics/runs/` in the reviewed project,
@@ -235,20 +244,27 @@ independent.
 
 Critics are sometimes wrong. Before fixing:
 
-- Give every finding a level before it is counted. **Reproduced**: done
-  twice by one worker typing as a person does, or seen by two workers who
-  did not read each other. **Traced**: seen once on a screen, with its cause
-  found in the code; say both in the proof. A value set by a tool is never
-  traced: repeat it by typing first. **Seen once** and **read in the code**
+- Give every finding a level before it is counted. **Reproduced**: done a
+  second time, typing as a person does, by the coordinator or a verifier
+  from the reviewer's steps or by the reviewer itself; or seen by two
+  workers who did not read each other. **Traced**: seen once on a screen,
+  with its cause found in the code; say both in the proof. A value put into
+  a typed field by a tool is never traced: repeat it by typing first. A
+  choice in a list that cannot be opened by clicking may be made with the
+  host's tool; the proof says so and the level stays. **Seen once** and
+  **read in the code**
   (not seen on a screen) are one observation each. **Intended**: the
   project's recorded decisions say so; cite the entry. Only reproduced
   findings are reported as faults. The others are reported under their
   level.
-- Confirm each serious finding yourself, in the product or in the code, or
-  send a verifier with its brief from `references/brief.md` (see the
-  preflight for its share). A finding made
-  with a tool that sets values instead of typing them is seen once at best:
-  repeat it by typing before believing it.
+- Repeat the serious findings yourself, from the steps the reviewer wrote,
+  typing as a person does: untrue or harmful ones first, then those that
+  block the decision, then the rest as far as your share allows. Reviewers
+  are not asked to repeat. The proof of a reproduced finding says who did it
+  the second time. What nobody repeated stays seen once. Where your share
+  is not enough, send a verifier with its brief from `references/brief.md`
+  (see the preflight for its share). A finding made by putting a value into
+  a typed field with a tool is seen once at best.
 - Search the project's recorded decisions for each finding. Intended
   behaviour is not a fault and nobody fixes it without the owner. Do not
   drop it either: report it as "against decision [reference]" with the
@@ -305,8 +321,9 @@ A returning critic first goes through the old list (fixed, partly, not fixed,
 with proof) and only then looks for new faults, at most 12. Without this order
 each round is a fresh pile of remarks and nobody knows whether things improve.
 
-A critic writes down its verdict so far when it switches to repeating. If its
-limit stops it later, that verdict stands and is marked provisional. A critic
+A critic writes down its verdict so far when its main task is done, at three
+quarters of its steps at the latest. If its limit stops it later, that
+verdict stands and is marked provisional. A critic
 that had not reached the decision even then reports "did not finish". That is
 neither yes nor no, and it is not leaving.
 
@@ -334,8 +351,10 @@ without names of files:
 - what several of them named, what was fixed, how many old findings are closed;
 - what is left and why, including what you rejected;
 - what nobody checked: real phones, real users, sizes and flows not visited,
-  roles nobody could sign in as, the state after forbidden controls, and
-  whether the limits were enforced or only counted;
+  roles nobody could sign in as, the state after forbidden controls, any
+  forbidden control that was touched and what the check of the data showed,
+  serious findings nobody repeated, and whether the limits were enforced,
+  counted from the host's record or counted by the reviewers;
 - what each worker used: model, steps, captures and tokens.
 
 For a critic stopped by its limit use the verdict `unfinished`. For a critic

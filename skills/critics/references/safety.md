@@ -45,6 +45,19 @@ available, otherwise by opening every screen and dialog of the planned flows
 once and leaving without saving. Those steps come from the coordinator's
 share. Put both lists into every brief.
 
+The lists go by label, and a key can press a control nobody sees: Enter in a
+form presses its main button, whichever field has the focus. In a form or
+dialog that holds a forbidden control nobody presses Enter or Space, and
+lists there are chosen with the host's tool. Elsewhere Enter is pressed only
+in a field the coordinator named because Enter there cannot save.
+
+A worker that touched a forbidden control, or pressed Enter or Space where
+this rule forbids it, stops, writes the screen and the key at the top of its
+report and returns. The coordinator checks the data before anything else,
+with its own steps. If something was written, the run stops and the owner is
+told. Nobody tries to undo it. The report says what happened and what the
+check showed.
+
 Each worker opens its own tab, passes that tab's id on every call, touches no
 other tab and closes its own at the end. Nobody reads cookies, storage or
 tokens. Scripts in the page only read what is visible, such as sizes and

@@ -34,8 +34,10 @@ the ends that matter:
 - **Expertise**: professional in the domain / general office skills / first smartphone.
 - **Patience and exit**: can leave for a competitor / can escalate / is stuck and will work around.
 
-Two critics on the same point of every axis are one critic. Declare each
-critic's vote weight (actor share × stakes) before the run; see METHOD.md §5.
+Two critics on the same point of every axis are one critic. Where two or
+more critics judge the same flow, declare each one's vote weight (actor
+share × stakes) before the run; see METHOD.md §5. With one critic per flow
+nobody votes and no weight is given.
 
 ## Good opposites
 

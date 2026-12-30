@@ -28,9 +28,25 @@
 - Quick covers one feature of up to two flows: 35 steps and 6 captures
   per reviewer, 45 steps for the coordinator, ceiling 750,000 tokens.
   Raised after two runs on a multi-screen internal system; not yet
-  validated. Waiting for a page is not a step. At three quarters of its
-  steps a critic writes down its verdict so far and from then on only
-  repeats its findings.
+  validated. Waiting for a page is not a step; a failed call is. A critic
+  writes down its verdict so far when its main task is done, at three
+  quarters of its steps at the latest.
+- The coordinator repeats the serious findings from the steps each reviewer
+  writes; reviewers are no longer asked to repeat. In two trial runs a rule
+  in the brief did not make them. Every finding now carries its
+  steps to repeat.
+- Safety mode 2: no Enter or Space in a form or dialog that holds a
+  forbidden control; elsewhere Enter only in fields the coordinator named. A worker that touched a forbidden control stops and reports; the
+  coordinator checks the data first; if something was written the run stops
+  and the owner is told.
+- Where the host keeps a record of calls, steps are counted from it, not
+  from the reviewers' own counts, and the report names who went over.
+- The inspector goes through its flow once within the first third of its
+  steps (from one run where it did not).
+- A list that cannot be opened by clicking is chosen with the host's tool at
+  once; that does not lower a finding's level.
+- Vote weights are given only where two or more critics judge the same
+  flow.
   The preflight estimate fits the ceiling in every mode (test added).
 - One flow per reviewer in quick, a reviewer × flow table in the preflight
   and the path to each screen in every brief.
@@ -42,8 +58,8 @@
   same. Changed on purpose: a critic with `leftAt` and patience left now
   shows as stayed, and one with `left: 0` and no `leftAt` shows as walked
   away.
-- "Reproduced" means done twice by one worker or seen by two workers
-  independently. New level "traced": seen once on a screen with the cause
+- "Reproduced" means done a second time, typing as a person does, or seen
+  by two workers independently. New level "traced": seen once on a screen with the cause
   found in the code. A serious finding against a recorded decision gets its own group at
   the top of the report. New verdict `unfinished` for a critic stopped by
   its limit before it reached the decision.
