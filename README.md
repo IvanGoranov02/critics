@@ -1,24 +1,10 @@
 # Critics
 
-**Your product works. Would anybody stay — or work in it all day?**
+An open-source AI skill for reviewing websites, applications and internal tools.
 
-Critics is a software development method. It first profiles your product and
-its people from the code, screens and documents — customers, employees,
-approvers, auditors — then sends invented users with opposite needs, plus
-craft experts, into your site, app or internal system. The users work in a
-real browser, with limited patience. When it runs out, they leave or
-escalate, and tell you where, why and what they do instead.
-
-![Report on a test page: three critics, three times no, with the moment each of them left](docs/report.png)
-
-Karen wants the latest fashion. Gustav wants every sum to agree to the cent.
-Mila has two minutes and one free hand. Boris approves twenty requests before
-coffee; Nadia opens the system twice a year and remembers nothing. They cannot
-all be pleased by the same compromise, which is the point.
+The idea is to test the same application from different users' perspectives, alongside specialists and a separate bug inspector. Each reviewer follows real workflows in a browser and reports problems, how to reproduce them and what to change. After fixes, the same reviewers can check the affected flows again.
 
 ## Install
-
-For Codex/GPT, copy `skills/critics` into the project at the same path and append [these instructions](adapters/AGENTS.md) to the root AGENTS.md. For any browser assistant, paste the [complete prompt](adapters/prompt.md) followed by your task.
 
 In Claude Code:
 
@@ -27,19 +13,15 @@ In Claude Code:
 /plugin install critics@critics
 ```
 
-Or copy the folder `skills/critics` to `~/.claude/skills/`. You need a browser that the agent can control, such as Playwright.
+You can also copy `skills/critics` into `~/.claude/skills/`, or upload that folder as a ZIP in Claude's [Customize → Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+For Codex, copy `skills/critics` into the project at the same path and append the [adapter instructions](adapters/AGENTS.md) to the root `AGENTS.md`. For another browser-capable assistant, use the [complete prompt](adapters/prompt.md).
+
+Browser-based testing requires a browser the agent can control, such as Playwright. Use a local or test instance, not production.
 
 ## Use
 
-Say what you want in plain words:
-
-> Send the critics to http://localhost:3000. It is a booking site for hair salons.
-
-> Quick check of this landing page. Would anybody write to us?
-
-> Full panel on our leave system. Would staff survive it, or go back to paper?
-
-> Full panel before launch. Only judge, change nothing.
+> Run a quick Critics review of http://localhost:3000. Test the booking flow and report findings without changing anything.
 
 | | Who goes | Rounds |
 |---|---|---|
@@ -58,6 +40,13 @@ Say what you want in plain words:
 7. **Decides democratically.** Taste and trade-offs are settled by weighted vote of the user critics, with dissent recorded in a decision log. Facts are not voted on.
 8. **Fixes and brings them back.** The same critics check their old list first, so you see whether it got better.
 9. **Writes one page you can share.** Look at the [example data](examples/yoga/result.json), or download [the report](examples/yoga/report.html) and open it.
+
+<details>
+<summary>Example report</summary>
+
+![Example report from a booking page review](docs/report.png)
+
+</details>
 
 ## Does it work?
 
