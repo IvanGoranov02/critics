@@ -1,0 +1,11 @@
+{
+  "quick":  {"reviewers": 4,  "rounds": 1,
+             "each":        {"tokens": 160000, "actions": 35, "screenshots": 6},
+             "coordinator": {"tokens": 110000, "actions": 45, "screenshots": 6}},
+  "normal": {"reviewers": 7,  "rounds": 3,
+             "each":        {"tokens": 160000, "actions": 25, "screenshots": 5},
+             "coordinator": {"tokens": 440000, "actions": 75, "screenshots": 15}},
+  "full":   {"reviewers": 12, "rounds": 3,
+             "each":        {"tokens": 170000, "actions": 27, "screenshots": 5},
+             "coordinator": {"tokens": 680000, "actions": 108, "screenshots": 36}}
+}

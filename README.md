@@ -74,7 +74,7 @@ An [internal-system eval](evals/internal/key.md) — employee leave and approval
 
 MIT licence. Made by [iGoranov](https://igoranov.com). [На български](README.bg.md)
 
-**Before use** read [preflight](skills/critics/METHOD.md#preflight-and-hard-stop). A browser alone supports planning. A review requires host-enforced token, action and screenshot caps. Installing an adapter does not wire up that gate.
+**Before use** read [preflight](skills/critics/METHOD.md#preflight-and-hard-stop). Every run has token, action and screenshot caps. A host that can meter enforces them. Elsewhere each reviewer counts its own share and the report says that the limits were counted, not enforced. Installing an adapter does not wire up an enforcing gate. For a shared, signed-in test environment use [mode 2](skills/critics/references/safety.md).
 
 [Release checks](docs/release-checks.md) cover the adapters and offline report.
 The [multi-screen benchmark](evals/README.md#second-test--spoke-rental)

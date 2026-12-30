@@ -1,5 +1,5 @@
 {
-  "quick":  {"tokens": 400000,  "actions": 90,   "screenshots": 18},
+  "quick":  {"tokens": 750000,  "actions": 185,  "screenshots": 30},
   "normal": {"tokens": 3800000, "actions": 600,  "screenshots": 120},
   "full":   {"tokens": 6800000, "actions": 1080, "screenshots": 216}
 }

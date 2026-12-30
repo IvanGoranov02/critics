@@ -29,7 +29,7 @@ a verdict as user research.
 
 | Asked for | Who goes | Rounds | Good for |
 |---|---|---|---|
-| `quick` | 2 critics, 1 expert, inspector | 1, report only | one page, a deck, an offer |
+| `quick` | 2 critics, 1 expert, inspector | 1, report only | one feature of up to 2 flows with at most 2 screens each, one page, a deck, an offer |
 | normal | 3 or 4 critics, 1–2 experts, inspector | up to 3, with fixes | a product with several roles |
 | `full` | 5 to 8 critics, 2–3 experts, inspector | up to 3, with fixes | before a launch |
 
@@ -39,27 +39,52 @@ Default to normal. Quick is always report only.
 ## Preflight and hard stop
 
 Before starting, show the mode, reviewers including experts and inspector,
-rounds, estimate and ceilings from `references/limits.json`. Estimate tokens
-as reviewers × rounds × 110,000 for one small page or 160,000–240,000 for many
-screens, plus planned coordination, research, fixes and report overhead.
-Count planned browser/tool steps and captures separately. If over, reduce
-scope with the user or stop.
+rounds, the reviewer × flow table (section 3), the estimate and the ceilings.
+The ceilings for the whole run are in `references/limits.json`. The share of
+one reviewer in one round and the share of the coordinator are in
+`references/shares.json`. The estimate is reviewers × rounds × one reviewer's
+share, plus the coordinator's share. A reviewer's share includes the path
+to its first screen. Waiting for a page to load is not a step. The
+coordinator's share pays for profiling, one look at every screen and dialog
+of the planned flows (the lists of allowed and forbidden controls come from
+it), the deterministic pass, confirming the serious findings and the
+report. Keep at least half of the coordinator's steps for confirming. Plan
+this share, do not borrow it from the reviewers. A verifier is one more
+reviewer with one reviewer's share. Where the ceiling leaves room, put it in
+the preflight. In `quick` there is no room: offer it after the report as a
+separate step with its own estimate, and add what it used to the reported
+total. Count browser/tool
+steps and captures separately from tokens. If over, reduce scope with the
+user or stop. The shares are ceilings, not measurements: record what each
+reviewer really used in the result.
 
-Use one host gate across all workers and rounds, including retries, research,
-fixes and reporting. Before dispatch reserve the maximum input and output
-tokens (including images, tools and reasoning), one action per individual tool
-or browser step even inside batches, and one screenshot per capture (also an
-action). Bound generation at the provider. Reserve final reporting capacity up
-front. Never refund reservations or reset on resume. On any exhausted counter
-or denied reservation stop new work immediately, even after a critic leaves.
-Return the last checkpoint with usage, stop reason and unchecked scope. Never
-auto-upgrade.
+Limits work in one of two ways. Say in the preflight which one applies.
 
-Python hosts can wrap every call through one shared `scripts/budget.py` Budget
-instance, e.g. `gate = Budget('quick')`, `gate.dispatch(capture, actions=1, screenshots=1)`.
-Other hosts must enforce equivalent limits. Instructions alone cannot meter a
-provider. If any upper bound or shared enforcement is unavailable, give only
-the preflight and identify the missing capability. Do not start the review.
+- **Enforced.** The host meters every call through one gate shared by all
+  workers and rounds, including retries, research, fixes and reporting.
+  Before dispatch reserve the maximum input and output tokens (including
+  images, tools and reasoning), one action per individual tool or browser
+  step even inside batches, and one screenshot per capture (also an action).
+  Bound generation at the provider. Never refund reservations or reset on
+  resume. Python hosts can wrap every call through one shared
+  `scripts/budget.py` Budget instance, e.g. `gate = Budget('quick')`,
+  `gate.dispatch(capture, actions=1, screenshots=1)`. A gate for one worker
+  takes that worker's share as lower limits:
+  `Budget('quick', tokens=160000, actions=35, screenshots=6)`.
+- **Counted.** Where the host cannot meter, every brief carries that worker's
+  share and the step from which it only repeats (three quarters of the
+  share). The worker counts each tool or browser step and each capture,
+  stops looking for new things at that step, stops altogether at its share
+  and ends its report with what it used and what it did not reach. The coordinator adds the counts after every report and starts no
+  new worker once a ceiling for the run is reached. A worker cannot count
+  its own tokens: take them from the host's usage figures when the worker
+  returns, and say so where the host shows none. Put "limits were counted by
+  the reviewers, not enforced" into the report's `unchecked`.
+
+In both ways, on an exhausted counter stop new work immediately, even after a
+critic leaves. Return the last checkpoint with usage, stop reason and
+unchecked scope. Never auto-upgrade to a larger size and never raise a share
+during the run.
 
 Load references only when their phase needs them: `profiling.md` for phase 0,
 `cast.md` and `minds.md` for casting, the chosen experts' section of
@@ -90,14 +115,22 @@ From the brief and the conversation, and asking only what is still missing:
   "would you buy it" for software, "would you write to them" for a studio,
   "would you book here", "would you keep using it without a workaround",
   "would you approve this", "would you escalate";
-- what is known and being handled, so nobody reports it again.
+- what is known and being handled, so nobody reports it again;
+- where the project records its decisions, if it does (a decision log, a list
+  of rejected ideas), so a finding against one is marked, not reported as a
+  fault.
 
 Apply `references/safety.md` before navigation and throughout the run.
-Use a disposable local or isolated preview. Block mutations by default.
+Prefer a disposable local or isolated preview (mode 1). Where the only place
+to test is a shared test environment that is already running and signed in,
+use mode 2. Block mutations by default.
 
 ### Deterministic pass before reviewers
 
-Inject `scripts/checks.js` before navigation as an initialization script.
+In safety mode 2, or where the host cannot run a script before the page
+loads, skip this pass and list it as unchecked: the script replaces a
+function of the page, and a shared session is not patched. Otherwise inject
+`scripts/checks.js` before navigation as an initialization script.
 On each settled screen traverse one full Tab cycle, then evaluate
 `await window.criticsChecks({required:["price","phone","hours"], tabCycle:true, links:["/terms.html"]})`.
 Select only applicable fields and explicitly safe same-origin static paths.
@@ -110,7 +143,8 @@ browser-native console messages. Mark unavailable checks unchecked, never
 infer a pass.
 
 Share one evidence pack with every reviewer, so nobody re-discovers the map —
-but keep it raw: screens, checks, the brief with its source tags. One
+but keep it raw: screens, the path to each screen (the clicks from the start
+page and how long it takes to load), checks, the brief with its source tags. One
 critic's interpretation never enters the pack as fact; agreement inherited
 from the pack is not independent confirmation. Record which references were
 loaded and which were skipped. Critics still do their own tasks in the browser.
@@ -147,6 +181,11 @@ and `references/cast.md` (seeds and the casting matrix). Then:
    and stakes of their flows. Weights are declared before the run, not after
    seeing who agrees with whom.
 
+Cast only critics whose role an available sign-in can play, and tell each
+one which role it is signed in as. A role nobody can sign in as is read from
+the code, at the level read in the code, and goes to the top of what nobody
+checked.
+
 Change work, tasks and irritations to fit the product. "Close the garden
 because it rains and move the guests" finds more than "look at the floor plan".
 For internal systems, tasks come from the critical flows, including the
@@ -155,8 +194,16 @@ unhappy paths: empty, error, interruption, permission denied, exit.
 Pick experts from `references/experts.md` by the brief's kind. Experts get the
 evidence pack and the screens, not a character.
 
-Assign every critical flow across the panel before starting. Default matrix
-in CSS pixels: small phone 320×568, large phone 430×932, desktop 1440×900,
+Assign every critical flow across the panel before starting, as a table of
+reviewer × flow, and show it in the preflight. Every flow gets two reviewers
+who work differently: one user critic and either an expert or the inspector.
+In `quick` each reviewer owns one flow of at most two screens and finishes it
+before looking at anything else, so `quick` covers two flows. A flow nobody
+owns is listed as unchecked before the start, not discovered afterwards: it
+needs a second run or a larger size.
+
+Default matrix in CSS pixels: small phone 320×568, large phone 430×932,
+desktop 1440×900,
 desktop keyboard only (Tab, Shift+Tab, Enter, Escape, visible focus, no trap),
 and desktop at 200% text size (clipping, wrapping, controls). Distinguish
 emulation from real devices. In report `coverage` use keys small, large,
@@ -166,8 +213,18 @@ including skipped cells and stop reasons. Report partial coverage explicitly.
 ## 4. Send them in
 
 Start each critic, expert and the inspector as their own agents, all at once,
-with `references/brief.md` filled in. Critics who read each other start to
+with `references/brief.md` filled in. Read a worker's report only after the
+worker has returned: a file read earlier may be an older version. Critics who read each other start to
 agree. Do not tell them what you are proud of or worried about.
+
+Keep the run in one folder under `.critics/runs/` in the reviewed project,
+beside the ledger, or outside the repository. It holds screenshots and briefs,
+so check that `.critics/` is ignored by version control before the first
+capture. In it: `brief.md` (the Product & People Brief and the preflight), one folder
+per worker with `task.md` (the brief exactly as sent) and `report.md`,
+`shots/`, `result.json` and `report.html`. In `result.json` record under
+`usage` the model, steps, captures and tokens of every worker, where the host
+shows them. A run that cannot be read again cannot be compared with the next.
 
 If agents are not available, play them one after another, each with a filled-in
 brief, its own tasks in the browser and a report saved before the next one
@@ -178,8 +235,27 @@ independent.
 
 Critics are sometimes wrong. Before fixing:
 
-- Confirm each serious finding yourself, in the product or in the code.
-  Deduplicate by screen + element + problem before counting agreement.
+- Give every finding a level before it is counted. **Reproduced**: done
+  twice by one worker typing as a person does, or seen by two workers who
+  did not read each other. **Traced**: seen once on a screen, with its cause
+  found in the code; say both in the proof. A value set by a tool is never
+  traced: repeat it by typing first. **Seen once** and **read in the code**
+  (not seen on a screen) are one observation each. **Intended**: the
+  project's recorded decisions say so; cite the entry. Only reproduced
+  findings are reported as faults. The others are reported under their
+  level.
+- Confirm each serious finding yourself, in the product or in the code, or
+  send a verifier with its brief from `references/brief.md` (see the
+  preflight for its share). A finding made
+  with a tool that sets values instead of typing them is seen once at best:
+  repeat it by typing before believing it.
+- Search the project's recorded decisions for each finding. Intended
+  behaviour is not a fault and nobody fixes it without the owner. Do not
+  drop it either: report it as "against decision [reference]" with the
+  critic's reason, because the owner may want to look at it again. One that
+  is untrue, harmful or blocks the decision goes to the owner first, above
+  the other findings.
+- Deduplicate by screen + element + problem before counting agreement.
 - Join the lists: the inspector's says what is broken, the experts' say what
   is below standard, the critics' logs say what it costs.
 - Put first what made somebody leave or escalate, then what several named.
@@ -210,10 +286,17 @@ then polish. What needs a decision about price, scope, law or another
 platform's rules goes to the person, not into the code. Say whether the rule
 itself was checked.
 
+A critic names what is in the way. The fix they propose is one possible form.
+Mark each fix **small** (a label, a message, a position inside the same
+block) or **changes structure** (order of sections, navigation, a new control
+or step). A structural fix goes to the owner with a picture before anybody
+builds it.
+
 ## 6. Fix, then bring the same critics back
 
-Fix the serious ones, check that nothing else broke, and continue **the same
-agents** where possible, so they remember. If they are gone, give the new ones
+Fix the serious ones that are reproduced and small, check that nothing else
+broke, and continue **the same agents** where possible, so they remember.
+Structural fixes wait for the owner. If they are gone, give the new ones
 their old list and the decision log. Bring back those who said no and those
 whose findings were fixed. Experts re-check only their fixed findings. The
 inspector goes over what was changed.
@@ -221,6 +304,11 @@ inspector goes over what was changed.
 A returning critic first goes through the old list (fixed, partly, not fixed,
 with proof) and only then looks for new faults, at most 12. Without this order
 each round is a fresh pile of remarks and nobody knows whether things improve.
+
+A critic writes down its verdict so far when it switches to repeating. If its
+limit stops it later, that verdict stands and is marked provisional. A critic
+that had not reached the decision even then reports "did not finish". That is
+neither yes nor no, and it is not leaving.
 
 Stop when every critic says yes and nothing is worse than polish, or when the
 rounds run out. They can always find one more thing, so "nothing left to say"
@@ -239,10 +327,22 @@ without names of files:
   alternative where they apply, the moment that critic would have left or
   escalated, and what would change their mind;
 - expert findings with the standard behind each;
+- the level of every finding (reproduced, traced, seen once, read in the
+  code, against decision [reference]): in its `level` field, or at the start of
+  its proof where only the text report is made;
 - decisions taken by vote, with weights and recorded dissent;
 - what several of them named, what was fixed, how many old findings are closed;
 - what is left and why, including what you rejected;
-- what nobody checked: real phones, real users, sizes and flows not visited.
+- what nobody checked: real phones, real users, sizes and flows not visited,
+  roles nobody could sign in as, the state after forbidden controls, and
+  whether the limits were enforced or only counted;
+- what each worker used: model, steps, captures and tokens.
+
+For a critic stopped by its limit use the verdict `unfinished`. For a critic
+who stayed, give the worst moment in `moment`. `leftAt` is only
+for a critic whose patience reached zero. Give each finding its `level`.
+Leave `price` out for an internal system. `lang: "bg"` brings Bulgarian
+words; for other languages fill `labels`.
 
 If scripts are unavailable, return the text report and disclose the missing
 HTML. Otherwise, for anything to be shown to others, also make the page. Fill

@@ -49,6 +49,9 @@ reason behind it. An expert who only says "looks dated" has not worked.
 - **Data and trust.** Numbers that add up, history that can be traced,
   exports that match the screen, rounding and dates, permissions that match
   the brief's actors, destructive actions that ask and can be undone.
+  Wherever a control changes money or rights, the screen must answer six
+  questions before the user confirms: what changes, for whom, what stays the same, whether it can be undone, where it is recorded (who, when, from what to what, why) and who may see it.
+  Each missing answer is a finding.
 
 ## Choosing
 
